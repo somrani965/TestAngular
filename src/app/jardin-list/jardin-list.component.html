@@ -1,0 +1,57 @@
+<div style="padding: 1rem;">
+  <h2 style="margin-bottom: 1rem;">Liste des Jardins</h2>
+  
+  <div style="margin-bottom: 1rem;">
+    <button (click)="addNewJardin()" style="background: #28a745; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;">
+      Ajouter un jardin
+    </button>
+  </div>
+
+  <!-- Messages d erreur -->
+  <div *ngIf="error" style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+    {{ error }}
+  </div>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="isLoading" style="text-align: center; padding: 2rem;">
+    Chargement...
+  </div>
+
+  <!-- Liste des jardins -->
+  <div *ngIf="!isLoading && jardins.length > 0" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
+    <div *ngFor="let jardin of jardins" style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: white;">
+      <h3 style="margin: 0 0 0.5rem 0;">{{ jardin.adresse }}</h3>
+      
+      <div style="margin: 0.5rem 0;">
+        <span [ngStyle]="{'background': jardin.status ? '#28a745' : '#dc3545', 'color': 'white', 'padding': '0.25rem 0.5rem', 'border-radius': '4px', 'font-size': '0.8rem'}">
+          {{ jardin.status ? 'Actif' : 'Inactif' }}
+        </span>
+      </div>
+      
+      <div style="margin: 0.5rem 0;">
+        <strong>Surface:</strong> {{ jardin.surface }} m²
+      </div>
+      
+      <div style="font-size: 0.8rem; color: #666; margin: 0.5rem 0;">
+        Entretien: {{ jardin.dateEntretien | date:'dd/MM/yyyy' }}
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+        <div>
+          <button (click)="viewJardin(jardin.id)" style="background: #007bff; color: white; padding: 0.25rem 0.5rem; border: none; border-radius: 4px; margin-right: 0.5rem; cursor: pointer;">Voir</button>
+          <button (click)="editJardin(jardin.id)" style="background: #ffc107; color: black; padding: 0.25rem 0.5rem; border: none; border-radius: 4px; margin-right: 0.5rem; cursor: pointer;">Modifier</button>
+          <button (click)="deleteJardin(jardin.id)" style="background: #dc3545; color: white; padding: 0.25rem 0.5rem; border: none; border-radius: 4px; cursor: pointer;">Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message si aucun jardin -->
+  <div *ngIf="!isLoading && jardins.length === 0" style="text-align: center; padding: 2rem; background: #d1ecf1; color: #0c5460; border-radius: 4px;">
+    Aucun jardin trouvé.
+    <br><br>
+    <button (click)="addNewJardin()" style="background: #28a745; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;">
+      Ajouter le premier jardin
+    </button>
+  </div>
+</div>

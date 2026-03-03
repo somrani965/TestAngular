@@ -1,0 +1,105 @@
+<div style="padding: 1rem; max-width: 800px; margin: 0 auto;">
+  <h2>{{ isEditMode ? "Modifier" : "Ajouter" }} un jardin</h2>
+
+  <!-- Messages d erreur -->
+  <div *ngIf="error" style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+    {{ error }}
+  </div>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="isLoading" style="text-align: center; padding: 2rem;">
+    Chargement...
+  </div>
+
+  <!-- Formulaire -->
+  <form *ngIf="!isLoading" [formGroup]="jardinForm" (ngSubmit)="onSubmit()" style="background: white; padding: 2rem; border: 1px solid #ddd; border-radius: 8px;">
+    <!-- Adresse -->
+    <div style="margin-bottom: 1rem;">
+      <label for="adresse" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Adresse * (max 5 caracteres)</label>
+      <input 
+        type="text" 
+        id="adresse" 
+        formControlName="adresse"
+        maxlength="5"
+        style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+        [style.border-color]="f['adresse'].invalid && f['adresse'].touched ? '#dc3545' : '#ddd'"
+      >
+      <div *ngIf="f['adresse'].invalid && f['adresse'].touched" style="color: #dc3545; font-size: 0.8rem; margin-top: 0.25rem;">
+        <div *ngIf="f['adresse'].errors?.['required']">L'adresse est requise</div>
+        <div *ngIf="f['adresse'].errors?.['maxlength']">L'adresse ne peut pas depasser 5 caracteres</div>
+      </div>
+    </div>
+
+    <!-- Surface -->
+    <div style="margin-bottom: 1rem;">
+      <label for="surface" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Surface * (1-50 m²)</label>
+      <input 
+        type="number" 
+        id="surface" 
+        formControlName="surface"
+        min="1"
+        max="50"
+        style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+        [style.border-color]="f['surface'].invalid && f['surface'].touched ? '#dc3545' : '#ddd'"
+      >
+      <div *ngIf="f['surface'].invalid && f['surface'].touched" style="color: #dc3545; font-size: 0.8rem; margin-top: 0.25rem;">
+        <div *ngIf="f['surface'].errors?.['required']">La surface est requise</div>
+        <div *ngIf="f['surface'].errors?.['min']">La surface doit etre au moins 1 m²</div>
+        <div *ngIf="f['surface'].errors?.['max']">La surface ne peut pas depasser 50 m²</div>
+      </div>
+    </div>
+
+    <!-- Date d entretien -->
+    <div style="margin-bottom: 1rem;">
+      <label for="dateEntretien" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Date d'entretien *</label>
+      <input 
+        type="date" 
+        id="dateEntretien" 
+        formControlName="dateEntretien"
+        style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+        [style.border-color]="f['dateEntretien'].invalid && f['dateEntretien'].touched ? '#dc3545' : '#ddd'"
+      >
+      <div *ngIf="f['dateEntretien'].invalid && f['dateEntretien'].touched" style="color: #dc3545; font-size: 0.8rem; margin-top: 0.25rem;">
+        <div *ngIf="f['dateEntretien'].errors?.['required']">La date d'entretien est requise</div>
+      </div>
+    </div>
+
+    <!-- Statut -->
+    <div style="margin-bottom: 1rem;">
+      <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Statut *</label>
+      <div style="display: flex; gap: 1rem;">
+        <label style="display: flex; align-items: center;">
+          <input 
+            type="radio" 
+            formControlName="status" 
+            [value]="true"
+            style="margin-right: 0.5rem;"
+          >
+          Actif
+        </label>
+        <label style="display: flex; align-items: center;">
+          <input 
+            type="radio" 
+            formControlName="status" 
+            [value]="false"
+            style="margin-right: 0.5rem;"
+          >
+          Inactif
+        </label>
+      </div>
+      <div *ngIf="f['status'].invalid && f['status'].touched" style="color: #dc3545; font-size: 0.8rem; margin-top: 0.25rem;">
+        Le statut est requis
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+      <button type="button" (click)="onCancel()" style="background: #6c757d; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;">
+        Annuler
+      </button>
+      <button type="submit" [disabled]="jardinForm.invalid" style="background: #28a745; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;">
+        {{ isEditMode ? "Modifier" : "Ajouter" }}
+      </button>
+    </div>
+  </form>
+</div>
